@@ -5,6 +5,8 @@ Form component helps you to build HTML forms.
 **Sy\\Component\\Html\\Form** class derives from
 Sy\\Component\\Html\\Form\\FieldContainer
 
+![Form diagram](https://github.com/syframework/html/wiki/form/form.png)
+
 ## Create a form
 
 You can instantiate Sy\\Component\\Html\\Form class directly:
