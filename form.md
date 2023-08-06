@@ -397,16 +397,20 @@ class ContactForm extends Form {
 Output result:
 
 ```html
-<form action="/example_form.php" method="post" id="cform" name="contact_form">
-<input name="sy-form-action-trigger" value="form-1" type="hidden" />
+<form id="cform" name="contact_form" action="" method="post">
+<input name="sy-form-action-trigger" value="3b9a3791880252dccc23d0973c390c8a" type="hidden" />
 <label for="fname">Firstname</label>
 <input id="fname" name="firstname" type="text" />
+
 <label for="lname">Lastname</label>
 <input id="lname" name="lastname" type="text" />
+
 <label for="mail">E-mail</label>
 <input id="mail" name="email" type="text" />
+
 <label>Message</label>
 <textarea name="message"></textarea>
+
 <input value="Send" type="submit" />
 </form>
 ```
