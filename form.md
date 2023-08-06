@@ -48,8 +48,8 @@ echo $contactForm;
 Output result:
 
 ```html
-<form action="/example_form.php" method="post">
-<input name="sy-form-action-trigger" value="form-1" type="hidden" />
+<form action="" method="post">
+<input name="sy-form-action-trigger" value="3b9a3791880252dccc23d0973c390c8a" type="hidden" />
 </form>
 ```
 
@@ -86,7 +86,7 @@ class ContactForm extends Form {
 	}
 
 	public function submitAction() {
-		// As the action attribute is specified, it's useless to implemente this method
+		// Submit action here...
 	}
 
 }
@@ -95,7 +95,8 @@ class ContactForm extends Form {
 Output result:
 
 ```html
-<form action="my_action.php" method="post" id="contact_form" class="contactForm" enctype="multipart/form-data">
+<form id="contact_form" class="contactForm" method="post" action="my_action.php" enctype="multipart/form-data">
+<input name="sy-form-action-trigger" value="3b9a3791880252dccc23d0973c390c8a" type="hidden" />
 </form>
 ```
 
@@ -120,7 +121,7 @@ class ContactForm extends Form {
 	}
 
 	public function submitAction() {
-		// Submit actione here...
+		// Submit action here...
 	}
 
 }
