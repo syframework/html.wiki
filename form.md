@@ -345,7 +345,7 @@ in a form:
 <!-- end list -->
 
   - OptionContainer
-    **FieldContainer::[addSelect](Sy/Component/Html/Form/Select)**(\[array
+    **FieldContainer::[addSelect](select)**(\[array
     *$attributes* = array() \[, array *$options* = array()\]\])
 
 <!-- end list -->
