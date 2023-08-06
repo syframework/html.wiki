@@ -2,45 +2,21 @@
 
 Form component helps you to build HTML forms.
 
-**Sy\\Component\\Html\\Form** class derives from
+**Sy\\Component\\Html\\Form** is an abstract class derived from
 Sy\\Component\\Html\\Form\\FieldContainer
 
 ![Form diagram](https://github.com/syframework/html/wiki/form/form.png)
 
 ## Create a form
 
-You can instantiate Sy\\Component\\Html\\Form class directly:
-
-```php
-<?php
-
-use Sy\Component\Html\Form;
-
-$form = new Form();
-
-echo $form;
-```
-
-Output result:
-
-```html
-<form action="/example_form.php" method="post">
-<input name="sy-form-action-trigger" value="form-1" type="hidden" />
-</form>
-```
-
-Notice that when no action attribute is specified,
-$\_SERVER\['REQUEST\_URI'\] variable is used as action URI and a hidden
-input is generated in order to catch the submission event.
-
-You can also create a custom class derived from
-Sy\\Component\\Html\\Form class. Your form class can define 2 methods:
+You have to create a custom class derived from
+Sy\\Component\\Html\\Form class. Your form class must define 2 methods:
 
   - **init**: setup your form in this method
   - **submitAction**: if you don't specify the form action attribute,
     form submission will call this method
 
-For example in ContactForm.php:
+For example:
 
 ```php
 <?php
@@ -77,55 +53,13 @@ Output result:
 </form>
 ```
 
+Notice that when no action attribute is specified,
+$\_SERVER\['REQUEST\_URI'\] variable is used as action URI and a hidden
+input is generated in order to catch the submission event.
+
 ## Set form attributes
 
-You can set form attributes on instantiation:
-
-```php
-<?php
-use Sy\Component\Html\Form;
-
-$form = new Form(array(
-	'id'      => 'contact_form',
-	'class'   => 'contactForm',
-	'method'  => 'post',
-	'action'  => 'my_action.php',
-	'enctype' => 'multipart/form-data',
-));
-
-echo $form;
-```
-
 You can use setAttribute or setAttributes method:
-
-```php
-<?php
-require '/path/to/your/syframework/directory/sy.inc.php';
-
-use Sy\Component\Html\Form;
-
-$form = new Form();
-
-// Set form attributes individually
-$form->setAttribute('id'     , 'contact_form');
-$form->setAttribute('class'  , 'contactForm');
-$form->setAttribute('method' , 'post');
-$form->setAttribute('action' , 'my_action.php');
-$form->setAttribute('enctype', 'multipart/form-data');
-
-// Or set multiple attributes at the same time
-$form->setAttributes(array(
-	'id'      => 'contact_form',
-	'class'   => 'contactForm',
-	'method'  => 'post',
-	'action'  => 'my_action.php',
-	'enctype' => 'multipart/form-data',
-));
-
-echo $form;
-```
-
-If you use a custom form class:
 
 ```php
 <?php
@@ -142,13 +76,13 @@ class ContactForm extends Form {
 		$this->setAttribute('enctype', 'multipart/form-data');
 
 		// Or set multiple attributes at the same time
-		$this->setAttributes(array(
+		$this->setAttributes([
 			'id'      => 'contact_form',
 			'class'   => 'contactForm',
 			'method'  => 'post',
 			'action'  => 'my_action.php',
 			'enctype' => 'multipart/form-data',
-		));
+		]);
 	}
 
 	public function submitAction() {
